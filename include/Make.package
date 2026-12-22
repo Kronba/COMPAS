@@ -31,6 +31,8 @@ CEXE_HEADERS += Operators_FD.H
 CEXE_HEADERS += Operators_LinearSystem.H
 
 
+CEXE_HEADERS += Physics_CompressibleNavierStokes.H
+
 CEXE_HEADERS += Physics_Compressible_TwoPhase.H
 CEXE_HEADERS += Physics_Compressible5Eq.H
 CEXE_HEADERS += Operators_Compressible5Eq.H

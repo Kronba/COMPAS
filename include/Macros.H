@@ -53,11 +53,11 @@ using namespace amrex;
 //==================================================================================================================================================================================================================
 // Physics macro definitions
 //==================================================================================================================================================================================================================
+#define COMPRESSIBLE          (111)
 #define FIVEEQS               (555)
 #define SIXEQS                (666)
 #define FIVEEQS_NPHASE        (55501)
 #define SIXEQS_IE_NPHASE      (66601)
-#define COMPRESSIBLENAVIERSTOKES    (111)
 
 
 #ifndef PHYSICS
@@ -65,6 +65,26 @@ using namespace amrex;
 #endif
 
 // Set some variables for the solver
+
+
+// Compressible Navier-Stokes equations, default diffusion to true
+#if (PHYSICS == COMPRESSIBLE)
+// std::string PhysicsName = "CompressibleNavierStokes";
+#define NPHASE 1
+#define NSTATE (int)(2 + AMREX_SPACEDIM)
+#ifndef ADVECTION
+#define ADVECTION (true)
+#endif
+#ifndef DIFFUSION
+#define DIFFUSION (false)
+#endif
+#ifndef NONCONSERVATIVE
+#define NONCONSERVATIVE (false)
+#endif
+#define NC_TERMS 0
+
+#endif
+
 
 
 // Five equations model, default diffusion to true
@@ -152,21 +172,6 @@ using namespace amrex;
 #endif
 #define NC_TERMS 1
 
-#endif
-
-
-#if (PHYSICS == UNDIRECTIONALPHASE)
-#define NPHASE 1
-#define NSTATE (int)(2 + AMREX_SPACEDIM)   // rho, rho*u, rho*E
-#ifndef ADVECTION
-#define ADVECTION (true)
-#endif
-#ifndef DIFFUSION
-#define DIFFUSION (false)
-#endif
-#ifndef NONCONSERVATIVE
-#define NONCONSERVATIVE (false)
-#endif
 #endif
 
 #endif
