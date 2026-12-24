@@ -17,18 +17,17 @@
 #include<State2Primitive_CompressibleNavierStokes.H>
 #include<Conservative2State_CompressibleNavierStokes.H>
 #include<State2Conservative_CompressibleNavierStokes.H>
+
+#include<EquationOfState_CompressibleNavierStokes.H>
+#include<Conservative2Primitive_CompressibleNavierStokes.H>
+#include<Primitive2Conservative_CompressibleNavierStokes.H>
+#include<Conservative2Flux_CompressibleNavierStokes.H>
+
+#include<SoundSpeed_CompressibleNavierStokes.H>
 /*
 #include<EquationOfState_NASG.H>
 #include<Physics_Parameter_Compressible5Eq.H>
 
-
-#include<EquationOfState_Mixture_Compressible5Eq.H>
-#include<Conservative2Primitive_Compressible5Eq.H>
-#include<Primitive2Conservative_Compressible5Eq.H>
-#include<Conservative2Flux_Compressible5Eq.H>
-#include<rho_c2_Phase_Compressible5Eq.H>
-#include<rho_c2_Mixture_Compressible5Eq.H>
-#include<SoundSpeed_Compressible5Eq.H>
 #include<NonConservative_Compressible5Eq.H>
 #include<Riemann_LLF_Compressible5Eq.H>
 #include<Riemann_HLL_Compressible5Eq.H>
@@ -45,7 +44,6 @@
 #include<ConservativeGradients2PrimitiveGradients_Compressible5Eq_NPhase.H>
 #include<AnalyticDiffusiveFlux_Compressible5Eq.H>
 
-#include<EquationOfState_Phase_Compressible5Eq.H>
 #include<Conservative2ConservativePhase_Compressible5Eq.H>
 #include<ConservativePhase2Conservative_Compressible5Eq.H>
 

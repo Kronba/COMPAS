@@ -14,16 +14,19 @@ CEXE_headers += State2Primitive_CompressibleNavierStokes.H
 CEXE_headers += Conservative2State_CompressibleNavierStokes.H
 CEXE_headers += State2Conservative_CompressibleNavierStokes.H
 
-CEXE_headers += EquationOfState_Mixture_Compressible5Eq.H
-
+CEXE_headers += EquationOfState_CompressibleNavierStokes.H
 CEXE_headers += Conservative2Primitive_CompressibleNavierStokes.H
 CEXE_headers += Primitive2Conservative_CompressibleNavierStokes.H
 CEXE_headers += Conservative2Flux_CompressibleNaiverStokes.H
+
+CEXE_headers += SoundSpeed_CompressibleNavierStokes.H
+/*
+
+
+
+
 CEXE_headers += Limiter_Minmod_CompressibleNavierStokes.H
 
-CEXE_headers += rho_c2_Phase_Compressible5Eq.H
-CEXE_headers += rho_c2_Mixture_Compressible5Eq.H
-CEXE_headers += SoundSpeed_Compressible5Eq.H
 CEXE_headers += NonConservative_Compressible5Eq.H
 CEXE_headers += Riemann_LLF_Compressible5Eq.H
 CEXE_headers += Riemann_HLL_Compressible5Eq.H
@@ -40,7 +43,7 @@ CEXE_headers += ConservativeGradients2PrimitiveGradients_Compressible5Eq_NPhase.
 CEXE_headers += FluxDiffusion_Compressible5Eq.H
 CEXE_headers += AnalyticDiffusiveFlux_Compressible5Eq.H
 
-CEXE_headers += EquationOfState_Phase_Compressible5Eq.H
+
 CEXE_headers += Conservative2ConservativePhase_Compressible5Eq.H
 CEXE_headers += ConservativePhase2Conservative_Compressible5Eq.H
 
@@ -50,4 +53,4 @@ CEXE_headers += Conservative2EnergyBound_Compressible5Eq.H
 CEXE_headers += Conservative2Lambda_HLL_Compressible5Eq.H
 CEXE_headers += Riemann_HLL_Bound_Compressible5Eq.H
 CEXE_headers += Conservative2K_Compressible5Eq.H
-
+*/
