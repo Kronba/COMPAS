@@ -16,10 +16,16 @@ AMREX_GPU_DEVICE
 AMREX_FORCE_INLINE
 void SoundSpeed(amrex::Real& c,
                 amrex::Real const& p,
-                amrex::Real const& EOS_AP,
-                amrex::Real const& EOS_BP)
+                amrex::Real const& rho,
+                Parm const& EOS_Parameter)
 {
-    c = std::sqrt(( (EOS_AP + 1.0)*p + EOS_BP )/(rho*EOS_AP));
+    amrex::Real EOS_AP = EOS_Parameter.A;
+    amrex::Real EOS_BP = EOS_Parameter.B;
+    amrex::Real EOS_b  = EOS_Parameter.C;
+    // NASG: phi = 1.0 - b rho multiplies A or B
+    amrex::Real Phi = NASG_Phi(1.0, rho, EOS_b);
+
+    c = std::sqrt(( (EOS_AP + 1.0)*p + EOS_BP )/(EOS_AP*Phi*rho));
 }
 
 #endif

@@ -20,6 +20,10 @@ CEXE_headers += Primitive2Conservative_CompressibleNavierStokes.H
 CEXE_headers += Conservative2Flux_CompressibleNaiverStokes.H
 
 CEXE_headers += SoundSpeed_CompressibleNavierStokes.H
+CEXE_headers += Riemann_LLF_CompressibleNavierStokes.H
+CEXE_headers += Riemann_HLL_CompressibleNavierStokes.H
+CEXE_headers += Riemann_HLLC_CompressibleNavierStokes.H
+CEXE_headers += RiemannSolver_CompressibleNavierStokes.H
 /*
 
 
@@ -28,12 +32,12 @@ CEXE_headers += SoundSpeed_CompressibleNavierStokes.H
 CEXE_headers += Limiter_Minmod_CompressibleNavierStokes.H
 
 CEXE_headers += NonConservative_Compressible5Eq.H
-CEXE_headers += Riemann_LLF_Compressible5Eq.H
-CEXE_headers += Riemann_HLL_Compressible5Eq.H
-CEXE_headers += Riemann_HLLC_Compressible5Eq.H
+
+
+
 CEXE_headers += Primitive2CharacteristicDecomposition_Compressible5Eq.H
 CEXE_headers += AnalyticHyperbolicFlux_Compressible5Eq.H
-CEXE_headers += RiemannSolver_Compressible5Eq.H
+
 CEXE_headers += ComputeDerivedVar_Compressible5Eq.H
 
 CEXE_headers += Conservative2Velocity_Compressible5Eq.H

@@ -24,17 +24,20 @@
 #include<Conservative2Flux_CompressibleNavierStokes.H>
 
 #include<SoundSpeed_CompressibleNavierStokes.H>
+#include<Riemann_LLF_CompressibleNavierStokes.H>
+#include<Riemann_HLL_CompressibleNavierStokes.H>
+#include<Riemann_HLLC_CompressibleNavierStokes.H>
+#include<RiemannSolver_CompressibleNavierStokes.H>
 /*
 #include<EquationOfState_NASG.H>
 #include<Physics_Parameter_Compressible5Eq.H>
 
 #include<NonConservative_Compressible5Eq.H>
-#include<Riemann_LLF_Compressible5Eq.H>
-#include<Riemann_HLL_Compressible5Eq.H>
-#include<Riemann_HLLC_Compressible5Eq.H>
+
+
 #include<Primitive2CharacteristicDecomposition_Compressible5Eq.H>
 #include<AnalyticHyperbolicFlux_Compressible5Eq.H>
-#include<RiemannSolver_Compressible5Eq.H>
+
 #include<ComputeDerivedVar_Compressible5Eq.H>
 
 #include<Conservative2Velocity_Compressible5Eq.H>

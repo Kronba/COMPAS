@@ -4,43 +4,44 @@
 // version 3 or later, with an additional permission under section 7. It comes with
 // ABSOLUTELY NO WARRANTY. See COPYRIGHT and LICENSE for details.
 
-#ifndef COMPAS_RIEMANN_LLF_COMPRESSIBLENAVIERSTOKES_H
-#define COMPAS_RIEMANN_LLF_COMPRESSIBLENAVIERSTOKES_H
+#ifndef Riemann_LLF_CompressibleNavierStokes_H_
+#define Riemann_LLF_CompressibleNavierStokes_H_
 
 #include<Macros.H>
-#if(PHYSICS==COMPRESSIBLE)
+#if (PHYSICS==COMPRESSIBLE)
 
+template <typename TF, typename TU>
 AMREX_GPU_DEVICE
 AMREX_FORCE_INLINE
-void Riemann_LLF(amrex::Array<amrex::Real,NSTATE>& Flux_Riemann,
+void Riemann_LLF(TF& Flux_Riemann,
                  amrex::Real& cmax,
-                 amrex::Array<amrex::Real,NSTATE> const& ConservativeL,
-                 amrex::Array<amrex::Real,NSTATE> const& ConservativeR,
-                 amrex::Real const& gamma,
+                 TU const& ConservativeL,
+                 TU const& ConservativeR,
+                 Parm const& EOS_Parameter,
                  int ID_Dimension)
 {
     amrex::Array<amrex::Real,NSTATE> PrimitiveL;
     Conservative2Primitive(PrimitiveL,
                            ConservativeL,
-                           gamma);
-
+                           EOS_Parameter);
+    
     amrex::Array<amrex::Real,NSTATE> PrimitiveR;
     Conservative2Primitive(PrimitiveR,
                            ConservativeR,
-                           gamma);
-
+                           EOS_Parameter);
+    
     amrex::Array<amrex::Real,NSTATE> FluxL;
     Conservative2Flux(FluxL,
                       ConservativeL,
-                      gamma,
+                      EOS_Parameter,
                       ID_Dimension);
-
+    
     amrex::Array<amrex::Real,NSTATE> FluxR;
     Conservative2Flux(FluxR,
                       ConservativeR,
-                      gamma,
+                      EOS_Parameter,
                       ID_Dimension);
-
+    
     amrex::Real rhoL;
     AMREX_D_TERM( amrex::Real uL;,
                   amrex::Real vL;,
@@ -60,10 +61,17 @@ void Riemann_LLF(amrex::Array<amrex::Real,NSTATE>& Flux_Riemann,
        AMREX_D_DECL(uR, vR, wR),
                     pR,
                     PrimitiveR);
-
-    amrex::Real cL = std::sqrt(gamma*pL/rhoL);
-    amrex::Real cR = std::sqrt(gamma*pR/rhoR);
-
+    
+    amrex::Real cL;
+    SoundSpeed(cL,
+               pL, rhoL,
+               EOS_Parameter);
+    
+    amrex::Real cR;
+    SoundSpeed(cR,
+               pR, rhoR,
+               EOS_Parameter);
+    
     amrex::Real VL;
     amrex::Real VR;
 	//x
@@ -78,22 +86,22 @@ void Riemann_LLF(amrex::Array<amrex::Real,NSTATE>& Flux_Riemann,
         VR = vR;
     }
 #endif
-#if (AMREX_SPACEDIM > 2)
+#if (AMREX_SPACEDIM > 2)      
     //z
     else if (ID_Dimension == 2){
         VL = wL;
         VR = wR;
     }
 #endif
-
+    
     amrex::Real Lambda = std::max( std::abs(VL) + cL, std::abs(VR) + cR );
     for (int i_State = 0; i_State < NSTATE; ++i_State){
         Flux_Riemann[i_State] = ( FluxL[i_State] + FluxR[i_State] - Lambda*(ConservativeR[i_State] - ConservativeL[i_State]) )/2.0;
     }
 
     cmax = std::max(cL + std::sqrt(AMREX_D_TERM(uL*uL, + vL*vL, + wL*wL)), cR + std::sqrt(AMREX_D_TERM(uR*uR, + vR*vR, + wR*wR)));
+
 }
 
 #endif
-
-#endif //COMPAS_RIEMANN_LLF_COMPRESSIBLENAVIERSTOKES_H
+#endif
