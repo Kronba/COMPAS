@@ -25,19 +25,7 @@ CEXE_headers += Riemann_HLL_CompressibleNavierStokes.H
 CEXE_headers += Riemann_HLLC_CompressibleNavierStokes.H
 CEXE_headers += RiemannSolver_CompressibleNavierStokes.H
 /*
-
-
-
-
-CEXE_headers += Limiter_Minmod_CompressibleNavierStokes.H
-
-CEXE_headers += NonConservative_Compressible5Eq.H
-
-
-
 CEXE_headers += Primitive2CharacteristicDecomposition_Compressible5Eq.H
-CEXE_headers += AnalyticHyperbolicFlux_Compressible5Eq.H
-
 CEXE_headers += ComputeDerivedVar_Compressible5Eq.H
 
 CEXE_headers += Conservative2Velocity_Compressible5Eq.H
@@ -46,15 +34,4 @@ CEXE_headers += Conservative2Pressure_Compressible5Eq.H
 CEXE_headers += ConservativeGradients2PrimitiveGradients_Compressible5Eq_NPhase.H
 CEXE_headers += FluxDiffusion_Compressible5Eq.H
 CEXE_headers += AnalyticDiffusiveFlux_Compressible5Eq.H
-
-
-CEXE_headers += Conservative2ConservativePhase_Compressible5Eq.H
-CEXE_headers += ConservativePhase2Conservative_Compressible5Eq.H
-
-CEXE_headers += Conservative2A_Compressible5Eq.H
-CEXE_headers += Conservative2Pmin_Compressible5Eq.H
-CEXE_headers += Conservative2EnergyBound_Compressible5Eq.H
-CEXE_headers += Conservative2Lambda_HLL_Compressible5Eq.H
-CEXE_headers += Riemann_HLL_Bound_Compressible5Eq.H
-CEXE_headers += Conservative2K_Compressible5Eq.H
 */
