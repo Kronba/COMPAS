@@ -96,6 +96,80 @@ void CheckPhaseLists ()
 
 
 
+#if (PHYSICS == COMPRESSIBLE)
+
+void Parm::Initialize ()
+{
+    //Read Physics parameters from the inputs file
+    Physics_Parm.Initialize();
+
+    //Read Finite Volume parameters from the inputs file
+    FiniteVolume_Parm.Initialize();
+
+    //Read Phase-Field parameters from the inputs file
+    PhaseField_Parm.Initialize();
+
+    //Read linear solver parameters for Grad_QPF from the inputs file
+    LinearSystem_Parm.Initialize();
+
+    if (EOS == 0 || EOS == 1 || EOS == 3){
+        CheckGamma(gamma, "prob.EOS.gamma", EOS);
+    }
+#if (DIFFUSION == true)
+    CheckCv(cv, "prob.EOS.cv", "DIFFUSION = true");
+#endif
+
+    switch(EOS){
+    case 0:  // Ideal gas
+        A = 1.0/(gamma - 1.0);
+        B = 0.0;
+        C = 0.0;
+        D = 0.0;
+        break;
+    case 1: // SG
+        A = 1.0/(gamma - 1.0);
+        B = gamma*pinf/(gamma - 1.0);
+        C = 0.0;
+        D = 0.0;
+        break;
+    case 2: // Mie-Gruneisen
+        if (gGamma <= 0.0){
+            amrex::Abort("prob.EOS.EOS = 2 (Mie-Gruneisen) requires prob.EOS.gGamma > 0");
+        }
+        A = 1.0/gGamma;
+        B = -pref/gGamma;
+        C = 0.0;
+        D = eref;
+        break;
+    case 3: // NASG: the covolume b in C, the heat of formation q in D
+        ReadNASG(C1, C2, D1, D2);
+        A = 1.0/(gamma - 1.0);
+        B = gamma*pinf/(gamma - 1.0);
+        break;
+    default:
+        amrex::Abort("prob.EOS.EOS = " + std::to_string(EOS) + " is not recognized. "
+                     "Valid values are 0 (ideal gas), 1 (stiffened gas), 2 (Mie-Gruneisen), "
+                     "3 (Noble-Abel stiffened gas).");
+        break;
+    }
+
+    // The characteristic Jacobians of the WENO5 quadrature reconstruction assume a stiffened gas
+    if (EOS == 3 && FiniteVolume_Parm.ID_Quad == 1){
+        amrex::Abort("FiniteVolume.Quad = 1 cannot be combined with prob.EOS.EOS = 3 (NASG): the characteristic "
+                     "decomposition of the quadrature reconstruction assumes a stiffened gas.");
+    }
+
+    p_min = -B/(A + 1.0);
+
+    amrex::Real inf = std::numeric_limits<amrex::Real>::infinity();
+    UpperBound = {inf, AMREX_D_DECL( inf,  inf,  inf),   inf};
+    LowerBound = {0.0, AMREX_D_DECL(-inf, -inf, -inf),  -inf};
+    ID_BoundType = { -1, AMREX_D_DECL(   2,    2,    2),    2};
+
+}
+
+#endif
+
 #if (PHYSICS == FIVEEQS)
 
 void Parm::Initialize ()

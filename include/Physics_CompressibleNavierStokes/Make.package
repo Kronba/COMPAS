@@ -5,6 +5,7 @@
 # ABSOLUTELY NO WARRANTY. See COPYRIGHT and LICENSE for details.
 
 CEXE_headers += Variables_CompressibleNavierStokes.H
+CEXE_headers += Physics_Parameter_CompressibleNavierStokes.H
 
 CEXE_headers += Vector2Component_CompressibleNavierStokes.H
 CEXE_headers += Component2Vector_CompressibleNavierStokes.H
@@ -24,9 +25,10 @@ CEXE_headers += Riemann_LLF_CompressibleNavierStokes.H
 CEXE_headers += Riemann_HLL_CompressibleNavierStokes.H
 CEXE_headers += Riemann_HLLC_CompressibleNavierStokes.H
 CEXE_headers += RiemannSolver_CompressibleNavierStokes.H
+
+CEXE_headers += ComputeDerivedVar_CompressibleNavierStokes.H
 /*
 CEXE_headers += Primitive2CharacteristicDecomposition_Compressible5Eq.H
-CEXE_headers += ComputeDerivedVar_Compressible5Eq.H
 
 CEXE_headers += Conservative2Velocity_Compressible5Eq.H
 CEXE_headers += Conservative2Temperature_Compressible5Eq.H
